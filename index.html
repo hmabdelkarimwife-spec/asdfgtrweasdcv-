@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Name Generator</title>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      margin-top: 100px;
+      background: #f4f4f4;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    #name {
+      margin-top: 20px;
+      font-size: 24px;
+      font-weight: bold;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Name Generator</h1>
+  <button onclick="getName()">Generate Name</button>
+
+  <div id="name">Click the button 👆</div>
+
+  <script>
+    async function getName() {
+      try {
+        let response = await fetch("https://randomuser.me/api/");
+        let data = await response.json();
+
+        let first = data.results[0].name.first;
+        let last = data.results[0].name.last;
+
+        document.getElementById("name").innerText = first + " " + last;
+      } catch (error) {
+        document.getElementById("name").innerText = "Error loading name!";
+      }
+    }
+  </script>
+
+</body>
+</html>
